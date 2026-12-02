@@ -1,0 +1,45 @@
+# ───────────────────────────────────────────────────────────────
+# 版权素材隔离（IP boundary）—— 这一段是硬性要求，不要放宽
+# 用户自备 ROM 及其提取产物只允许存在于本机，永不入库、永不分发。
+# 详见 docs/orchestration/04-approved-scope.md §2
+# ───────────────────────────────────────────────────────────────
+*.gba
+*.gbc
+*.gb
+*.sav
+*.sa1
+packages/content-firered/
+content-firered/
+**/rom-extracted/
+**/rom-cache/
+
+# ── 依赖与构建产物 ──
+node_modules/
+dist/
+build/
+.vite/
+*.tsbuildinfo
+
+# ── 测试与报告 ──
+coverage/
+playwright-report/
+test-results/
+blob-report/
+.playwright/
+
+# ── 编辑器与系统 ──
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# ── 日志与临时 ──
+*.log
+npm-debug.log*
+.env
+.env.local
+/tmp/
+
+# ── 编排过程中的临时 spec（正式文档保留入库）──
+docs/orchestration/_spec-*.md

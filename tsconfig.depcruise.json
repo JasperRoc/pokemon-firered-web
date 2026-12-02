@@ -1,0 +1,26 @@
+{
+  "$comment": "\u4ec5\u4f9b dependency-cruiser \u89e3\u6790 @pkmn/* \u5230\u6e90\u7801\u8def\u5f84\uff1b\u4e0d\u53c2\u4e0e tsc \u6784\u5efa\uff0c\u4ee5\u907f\u514d\u4e0e composite project references \u51b2\u7a81\u3002",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "target": "ES2022",
+    "paths": {
+      "@pkmn/content-schema": [
+        "packages/content-schema/src/index.ts"
+      ],
+      "@pkmn/core": [
+        "packages/core/src/index.ts"
+      ],
+      "@pkmn/sim": [
+        "packages/sim/src/index.ts"
+      ],
+      "@pkmn/content-synthetic": [
+        "packages/content-synthetic/src/index.ts"
+      ],
+      "@pkmn/web": [
+        "packages/web/src/index.ts"
+      ]
+    }
+  }
+}

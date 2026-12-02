@@ -1,0 +1,46 @@
+{
+  "name": "pokemon-firered-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "《宝可梦：火红》网页端复刻 + 现代化等级成长机制。引擎为原创代码；版权素材由用户自备 ROM 本地提取，永不入库。",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "packages/content-schema",
+    "packages/core",
+    "packages/sim",
+    "packages/content-synthetic",
+    "packages/web"
+  ],
+  "scripts": {
+    "typecheck": "tsc --build --force",
+    "lint": "eslint . && npm run lint:boundaries",
+    "lint:boundaries": "depcruise packages --config .dependency-cruiser.cjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:core": "vitest run --project core",
+    "test:golden": "vitest run --project core -t golden",
+    "test:integration": "vitest run --project integration",
+    "content:validate": "tsx packages/sim/src/cli/validate-content.ts",
+    "fuzz": "tsx packages/sim/src/cli/fuzz.ts",
+    "verify": "tsx packages/sim/src/cli/verify-balance.ts",
+    "build": "npm run build -w @pkmn/web",
+    "dev": "npm run dev -w @pkmn/web",
+    "test:e2e": "playwright test",
+    "test:perf": "playwright test --project=perf",
+    "test:schema": "vitest run --project schema"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.10.0",
+    "dependency-cruiser": "^16.9.0",
+    "eslint": "^9.17.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.7.0",
+    "typescript-eslint": "^8.18.0",
+    "vitest": "^2.1.0"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "@pkmn/sim",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "无头平衡模拟与不变量 fuzz。平衡是测试，不是意见。",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": { "@pkmn/core": "*", "@pkmn/content-schema": "*", "@pkmn/content-synthetic": "*" }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "@pkmn/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "纯内核：零 DOM / 零宿主依赖。rng / growth / battle / world / script / save。",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "test": "vitest run --project core" },
+  "dependencies": { "@pkmn/content-schema": "*" }
+}

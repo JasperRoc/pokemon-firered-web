@@ -1,0 +1,9 @@
+{
+  "name": "@pkmn/content-synthetic",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "原创极小测试内容包。无 ROM 时保证 CI 全绿；不是可玩内容。",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": { "@pkmn/content-schema": "*" }
+}

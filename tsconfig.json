@@ -1,0 +1,10 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/content-schema" },
+    { "path": "./packages/core" },
+    { "path": "./packages/sim" },
+    { "path": "./packages/content-synthetic" },
+    { "path": "./packages/web" }
+  ]
+}
