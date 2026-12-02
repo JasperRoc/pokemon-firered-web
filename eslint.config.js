@@ -52,7 +52,7 @@ const DETERMINISM_RULES = {
 };
 
 export default tseslint.config(
-  { ignores: ['**/dist/**', '**/node_modules/**', '**/coverage/**', '**/playwright-report/**', '**/*.d.ts', 'tsconfig.depcruise.json'] },
+  { ignores: ['**/dist/**', '**/node_modules/**', '**/coverage/**', '**/playwright-report/**', '**/*.d.ts', 'tsconfig.depcruise.json', '**/public/emulatorjs/**'] },
 
   // 基线：全仓库
   ...tseslint.configs.recommended,

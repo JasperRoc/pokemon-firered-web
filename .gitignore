@@ -13,6 +13,9 @@ content-firered/
 **/rom-extracted/
 **/rom-cache/
 
+# EmulatorJS 运行时由 node_modules 复制而来（5.7MB 二进制），不入库
+packages/web/public/emulatorjs/
+
 # ── 依赖与构建产物 ──
 node_modules/
 dist/
