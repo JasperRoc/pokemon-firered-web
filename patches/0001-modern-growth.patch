@@ -27,7 +27,7 @@ index 21c6787..496d436 100644
  // Battle move flags
  #define FLAG_MAKES_CONTACT          (1 << 0)
 diff --git a/src/battle_script_commands.c b/src/battle_script_commands.c
-index 67f90a3..a3946bb 100644
+index 67f90a3..2a200f5 100644
 --- a/src/battle_script_commands.c
 +++ b/src/battle_script_commands.c
 @@ -35,6 +35,7 @@
@@ -115,14 +115,16 @@ index 67f90a3..a3946bb 100644
  static void Cmd_getexp(void)
  {
      u16 item;
-@@ -3163,6 +3234,7 @@ static void Cmd_getexp(void)
+@@ -3163,7 +3234,8 @@ static void Cmd_getexp(void)
                      viaExpShare++;
              }
  
+-            calculatedExp = gSpeciesInfo[gBattleMons[gBattlerFainted].species].expYield * gBattleMons[gBattlerFainted].level / 7;
 +            // 现代基线：基础段用 /5（Gen7+），而不是 Gen3 的 /7。
-             calculatedExp = gSpeciesInfo[gBattleMons[gBattlerFainted].species].expYield * gBattleMons[gBattlerFainted].level / 7;
++            calculatedExp = gSpeciesInfo[gBattleMons[gBattlerFainted].species].expYield * gBattleMons[gBattlerFainted].level;
  
              if (viaExpShare) // at least one mon is getting exp via exp share
+             {
 @@ -3198,13 +3270,8 @@ static void Cmd_getexp(void)
              else
                  holdEffect = ItemId_GetHoldEffect(item);
