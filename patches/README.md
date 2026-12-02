@@ -33,3 +33,25 @@ cd vendor/pokefirered          # 需先 git clone pret/pokefirered
 git apply ../../patches/0001-modern-growth.patch
 make MODERN=1 -j4              # 需要 arm-none-eabi-gcc
 ```
+
+
+---
+
+## 0002-modern-growth-chinese-base.patch
+
+同一套现代成长改动，应用到**中文底座** [`Xzonn/PretFRLG`](https://github.com/Xzonn/PretFRLG) 的 `chinese` 分支
+（基于卧看微尘的 GBA 中文显示代码 + 口袋群星SP 2012 汉化版，按官方简中译名更新）。
+
+中文底座本身已带 `XZONN_HACK`（全员得经验，后排 50%），因此这一版只补三处：
+- 基础经验 `/7 → /5`
+- 等级差缩放 `Modern_ScaleQ12()` + 徽章软上限 `Modern_ApplyExp()`
+- 移除训练家 1.5× 加成
+
+（EV 252 / 营养剂 252 / 可重复 TM 三项由 0001 的同类改动在本分支独立应用。）
+
+**验证状态**
+- 编译通过（`make MODERN=1`），产出 16 MB ROM
+- 在 Chrome + EmulatorJS/mGBA 中加载，能跑完片头进入标题画面
+- **静态确认中文存在**：`charmap.txt` 含 6,763 个汉字映射；`src/data/text/`、`src/strings.c` 等含中文文本
+- **未验证**：中文对话在实机中的显示效果（无头自动化按不动模拟器的 Start 键）。
+  需要用户手动进游戏确认；若出现乱码/缺字，再排查字库与编码。
