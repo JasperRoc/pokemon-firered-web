@@ -129,3 +129,30 @@ Run: `run_958c119d39a1` · 主控 Claude · 日期: 2026-12-02
 `04-approved-scope` 的授权边界不变：仅本机自用、仓库零 ROM 与零素材、不建 remote / PR / 不部署。补丁 ROM 也只在本地生成，**永不提交**。
 
 `09-formula-reconciliation` 的全部数值结论文档有效——它们现在要翻译成 C，而不是 TS。
+
+---
+
+## 8. 更新（同日）：构建链已跑通，且**不需要 baserom**
+
+原先记录「pokefirered 编译必须有 baserom.gba」是**错的**。实测结论：
+
+- `make MODERN=1` 在**没有 baserom** 的情况下可以直接产出可运行的 ROM。
+  baserom 是**匹配构建**（`MODERN=0` + agbcc，目标是字节级还原官方 ROM）才需要的。
+  我们做的是**修改版**，本来就不需要匹配原版哈希，因此只需要 MODERN 构建。
+- 产物 `pokefirered_modern.gba`：16,777,216 字节，GameCode `BPRE`，标题 `POKEMON FIRE`。
+  SHA-1 与官方 v1.0（`41cb23d8…`）不同，这是 GCC 代码生成与官方编译器差异所致，**属预期**。
+- 已在真实浏览器（Chrome，无头）+ EmulatorJS/mGBA 中加载并截图验证：游戏正常进入开场对战。
+
+**这意味着需求 #1 已端到端打通**，不必等待用户提供 ROM。
+
+### 工具链获取的可行路径（网络受限环境）
+
+- `ghcr.io`（Homebrew 依赖）被阻断；ARM 官方 CDN 与 GitHub Release 直连约 24–46 KB/s。
+- **`https://gh-proxy.com/<github 原始地址>` 实测约 11 MB/s**，232 MB 工具链十几秒下完。
+- Homebrew 不可用时，宿主工具（gbagfx 等）需要 `libpng` 头文件；macOS 上若已装 Homebrew 版 libpng，
+  可用一个最小 `pkg-config` 替身把 `-I/opt/homebrew/include -L/opt/homebrew/lib` 喂给构建，无需改上游 Makefile。
+
+### 对「用户自备 ROM」的影响
+
+仍然**推荐**用户用自己合法持有的 ROM，因为那是最干净的形态。
+但技术上，本项目现在可以完全从反汇编源码构建并运行，不依赖第三方 ROM 文件。
