@@ -137,3 +137,23 @@ static u32 Isqrt64(u64 n)
 | **arm-none-eabi-gcc** | 未安装。`brew install --cask gcc-arm-embedded` 因 Homebrew 自身 bootstrap 下载失败（网络 PROTOCOL_ERROR）未完成；ARM 官方 CDN 实测约 24 KB/s，500 MB 不现实。正在后台重试 brew。 |
 
 **没有这两样，§2 的代码无法验证，我不会把它标成「已完成」。**
+
+---
+
+## 6. 用户反馈修正（同日）
+
+用户指出：**训练家战应该比野生战多 1.5× 经验**。这与最初方案里「取消训练家加成」的决定相反，
+按用户意见修正：两个底座（英文 pokefirered、中文 PretFRLG）均已恢复
+`if (gBattleTypeFlags & BATTLE_TYPE_TRAINER) gBattleMoveDamage = gBattleMoveDamage * 150 / 100;`
+
+同时确认现代成长在中文底座的落地情况：
+| 项 | 状态 |
+| --- | --- |
+| 基础经验 `/5` | ✅ |
+| 等级差缩放 `Modern_ScaleQ12` | ✅ |
+| 徽章软上限 `Modern_ApplyExp` | ✅ |
+| 训练家 1.5× | ✅ 已按用户要求恢复 |
+| 后排 50% 经验 | ✅（中文底座自带 `XZONN_HACK`） |
+| EV 单项上限 252 / 营养剂 252 | ✅ |
+| 可重复使用招式学习器 | ✅ |
+| 捕捉给经验 | ❌ 未实现 |
