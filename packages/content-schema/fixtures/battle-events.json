@@ -1,0 +1,88 @@
+[
+  {
+    "type": "turn_start",
+    "turn": 1
+  },
+  {
+    "type": "move_used",
+    "side": "player",
+    "monUid": "mon-1",
+    "moveId": "ember"
+  },
+  {
+    "type": "damage",
+    "targetSide": "enemy",
+    "targetUid": "wild-1",
+    "amount": 14,
+    "effectiveness": 2,
+    "crit": false
+  },
+  {
+    "type": "move_used",
+    "side": "enemy",
+    "monUid": "wild-1",
+    "moveId": "tackle"
+  },
+  {
+    "type": "damage",
+    "targetSide": "player",
+    "targetUid": "mon-1",
+    "amount": 3,
+    "effectiveness": 1,
+    "crit": false
+  },
+  {
+    "type": "turn_start",
+    "turn": 2
+  },
+  {
+    "type": "move_used",
+    "side": "player",
+    "monUid": "mon-1",
+    "moveId": "ember"
+  },
+  {
+    "type": "damage",
+    "targetSide": "enemy",
+    "targetUid": "wild-1",
+    "amount": 15,
+    "effectiveness": 2,
+    "crit": false
+  },
+  {
+    "type": "fainted",
+    "side": "enemy",
+    "monUid": "wild-1"
+  },
+  {
+    "type": "exp_gained",
+    "breakdowns": [
+      {
+        "uid": "mon-1",
+        "rows": [
+          {
+            "label": "基础",
+            "delta": 12
+          },
+          {
+            "label": "等级差加成",
+            "multiplier": 1,
+            "delta": 0
+          }
+        ],
+        "total": 12,
+        "previousLevel": 5,
+        "newLevel": 5,
+        "learnedMoveIds": [],
+        "fainted": false,
+        "levelCap": 14,
+        "capState": "under"
+      }
+    ]
+  },
+  {
+    "type": "battle_ended",
+    "outcome": "win",
+    "totals": []
+  }
+]

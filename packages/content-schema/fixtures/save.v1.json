@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "contentPackId": "synthetic",
+  "contentPackVersion": "0.1.0",
+  "savedAtIso": "2026-12-02T00:00:00.000Z",
+  "playTimeMs": 6420000,
+  "ruleset": {
+    "presetId": "modern_balanced",
+    "levelCap": {
+      "mode": "soft",
+      "byBadgeCount": [
+        14,
+        21,
+        24,
+        29,
+        43,
+        47,
+        50,
+        63,
+        100
+      ],
+      "atCapFactor": {
+        "num": 25,
+        "den": 100
+      },
+      "overCapFactor": {
+        "num": 10,
+        "den": 100
+      },
+      "overCapHalvingRate": {
+        "num": 1,
+        "den": 2
+      },
+      "rareCandyRespectsCap": true
+    },
+    "exp": {
+      "formula": "gen7_scaled",
+      "trainerMultiplier": {
+        "num": 1,
+        "den": 1
+      },
+      "partyShare": true,
+      "benchRatio": {
+        "num": 1,
+        "den": 2
+      },
+      "captureGrantsExp": true,
+      "captureMultiplier": {
+        "num": 1,
+        "den": 1
+      },
+      "luckyEggMultiplier": {
+        "num": 6144,
+        "den": 4096
+      },
+      "friendshipBonus": {
+        "enabled": true,
+        "threshold": 220,
+        "multiplier": {
+          "num": 4915,
+          "den": 4096
+        },
+        "source": "friendship"
+      },
+      "tradeMultiplier": {
+        "sameLanguage": {
+          "num": 3,
+          "den": 2
+        },
+        "differentLanguage": {
+          "num": 6963,
+          "den": 4096
+        }
+      },
+      "unevolvedBonus": {
+        "enabled": false,
+        "multiplier": {
+          "num": 4915,
+          "den": 4096
+        }
+      },
+      "candyValues": {
+        "xs": 100,
+        "s": 800,
+        "m": 3000,
+        "l": 10000,
+        "xl": 30000
+      },
+      "levelOneExpThreshold": 0
+    },
+    "ev": {
+      "perStatCap": 252,
+      "totalCap": 510,
+      "vitaminCap": 252,
+      "feathers": true,
+      "berriesReduce": true,
+      "benchShare": true,
+      "visibleInUI": true
+    },
+    "stats": {
+      "mintEnabled": true,
+      "hyperTrainingEnabled": true,
+      "hyperTrainingMinLevel": 50
+    },
+    "battle": {
+      "damageCategory": "per_move",
+      "damagePipeline": "modern",
+      "fairyType": false,
+      "critMultiplier": {
+        "num": 3,
+        "den": 2
+      },
+      "critDenominatorTable": [
+        24,
+        8,
+        2,
+        1,
+        1
+      ],
+      "showEffectivenessHint": true
+    },
+    "moves": {
+      "tmReusable": true,
+      "freeMoveRelearner": true,
+      "fieldToolsReplaceHm": true
+    }
+  },
+  "rulesetHistory": [
+    {
+      "changedAtPlayTimeMs": 0,
+      "presetId": "modern_balanced"
+    }
+  ],
+  "rngState": [
+    305419896,
+    2596069104,
+    3735928559,
+    123456789
+  ],
+  "rngStreams": {
+    "battle": [
+      305419896,
+      2596069104,
+      3735928559,
+      123456789
+    ],
+    "encounter": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "shiny": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "ai": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "misc": [
+      13,
+      14,
+      15,
+      16
+    ]
+  },
+  "world": {
+    "mapId": "test-town",
+    "x": 5,
+    "y": 8,
+    "facing": "down",
+    "flags": {
+      "gotStarter": true,
+      "rivalBattles": 1
+    }
+  },
+  "player": {
+    "name": "RED",
+    "gender": "male",
+    "money": 3000,
+    "badges": [],
+    "fieldTools": []
+  },
+  "party": [
+    {
+      "uid": "mon-1",
+      "speciesId": "emberling",
+      "level": 5,
+      "exp": 135,
+      "currentHp": 21,
+      "status": "none",
+      "nature": "adamant",
+      "ivs": {
+        "hp": 20,
+        "atk": 31,
+        "def": 15,
+        "spa": 8,
+        "spd": 22,
+        "spe": 27
+      },
+      "hyperTrained": {
+        "atk": false,
+        "spe": false
+      },
+      "evs": {
+        "hp": 0,
+        "atk": 4,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 0
+      },
+      "abilitySlot": 0,
+      "moves": [
+        {
+          "moveId": "ember",
+          "pp": 25,
+          "maxPp": 25
+        },
+        {
+          "moveId": "scratch",
+          "pp": 35,
+          "maxPp": 35
+        }
+      ],
+      "relearnableMoveIds": [
+        "scratch"
+      ],
+      "friendship": 70,
+      "isOriginalTrainer": true,
+      "caughtBallId": "pokeball"
+    }
+  ],
+  "pcBoxes": [
+    [
+      null
+    ]
+  ],
+  "bag": {
+    "pokeball": 5,
+    "potion": 3,
+    "exp-candy-xs": 1
+  },
+  "checksum": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+}
