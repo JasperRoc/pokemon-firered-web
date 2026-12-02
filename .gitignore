@@ -46,3 +46,6 @@ npm-debug.log*
 
 # ── 编排过程中的临时 spec（正式文档保留入库）──
 docs/orchestration/_spec-*.md
+
+# pret/pokefirered 克隆（72MB，含上游 git 历史），不入库
+vendor/
