@@ -52,6 +52,16 @@ export default defineWorkspace([
   },
   {
     test: {
+      name: 'web',
+      root: './packages/web',
+      // 纯逻辑测试（ROM 校验、经验瀑布流、存档隔离）在 node 下跑。
+      // 渲染/E2E 走 Playwright，不在 vitest 里。
+      environment: 'node',
+      include: ['src/**/*.test.ts'],
+    },
+  },
+  {
+    test: {
       name: 'integration',
       root: './tests/integration',
       environment: 'node',
