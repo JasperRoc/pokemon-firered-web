@@ -36,6 +36,14 @@ export default defineWorkspace([
   },
   {
     test: {
+      name: 'content',
+      root: './packages/content-synthetic',
+      environment: 'node',
+      include: ['src/**/*.test.ts'],
+    },
+  },
+  {
+    test: {
       name: 'sim',
       root: './packages/sim',
       environment: 'node',
